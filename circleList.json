@@ -129,7 +129,7 @@
         },
         "thumb": "/circle-thumb/netball.jpg",
         "images": ["/circle-image/netball-1...a.jpg"],
-        "genre": ["スポーツ (球技)", "スポーツ (屋内)"]
+        "genre": ["スポーツ (屋内)"]
     },
     {
         "name": "表千家<wbr>茶道部",
@@ -198,5 +198,27 @@
         "thumb": "/circle-thumb/nand.png",
         "images": ["/circle-image/nand-1.jpg"],
         "genre": ["プログラミング"]
+    },
+    {
+        "name": "漕艇部",
+        "nameKana": "そうていぶ",
+        "type": "sports",
+        "authorizationType": "official",
+        "members": 38,
+        "activityTime": ["wed-p", "sat-a", "sat-p", "sun-a", "sun-p"],
+        "activityPlace": {
+            "onCampus": false,
+            "offCampus": true,
+            "placeList": ["庄内川艇庫"]
+        },
+        "fee": "3000円 / 月",
+        "description": "こんにちは！漕艇部です。\n漕艇とは、競技用ボートを漕ぎ1000m・2000m先のゴールを目指す競技です。大学から始める人がほとんどで、運動経験の有無に関わらず誰でも挑戦できるスポーツです。\n練習は基本的に週3回、庄内川艇庫で行っています。夏の全日本大会を目標に、日々仲間と切磋琢磨しながら練習に励んでいます。",
+        "links": {
+            "Instagram": "nanzanrowing",
+            "X": "nanzanrowing"
+        },
+        "thumb": "/circle-thumb/rowing.jpeg",
+        "images": [],
+        "genre": ["スポーツ (屋外)"]
     }
 ]

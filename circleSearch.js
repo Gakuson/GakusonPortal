@@ -411,23 +411,6 @@ const genderBarColor = { m: "#99ccff", f: "#ff99cc" };
         return table;
     };
 
-    /*const createModalImageView = (club) => {
-        const imageView = document.createElement("div");
-        imageView.className = "modalImageView";
-
-        const images = Array.isArray(club?.images) ? club.images : [];
-        if (images.length) {
-            images.forEach((src, i) => {
-                const img = document.createElement("img");
-                img.src = src;
-                img.alt = `${club.name}の活動画像 ${i + 1}枚目`;
-                imageView.appendChild(img);
-            });
-        } else {
-            console.log(`No images for ${club.name}, skipping`);
-        }
-        return imageView;
-    };*/
     const createModalImageView = (club) => {
         const imageView = document.createElement("div");
         imageView.className = "modalImageView";
@@ -511,12 +494,37 @@ const genderBarColor = { m: "#99ccff", f: "#ff99cc" };
         imageWrap.classList.add("image");
         if (club.thumb) {
             const img = document.createElement("img");
-            img.src = club.thumb;
             img.alt = `${club.name}の画像`;
+            img.addEventListener("load", () => {
+                const canvas = document.createElement("canvas");
+                const ctx = canvas.getContext("2d");
+                canvas.width = 1;
+                canvas.height = 1;
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, 1, 1);
+                ctx.drawImage(img, 0, 0, 1, 1);
+
+                const corners = [[0, 0]];
+
+                let r = 0,
+                    g = 0,
+                    b = 0;
+                corners.forEach(([x, y]) => {
+                    const pixel = ctx.getImageData(x, y, 1, 1).data;
+                    r += pixel[0];
+                    g += pixel[1];
+                    b += pixel[2];
+                });
+                r = Math.round(r);
+                g = Math.round(g);
+                b = Math.round(b);
+                img.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+            });
             img.addEventListener("error", () => {
                 imageWrap.innerHTML = "";
                 imageWrap.appendChild(createNoImageElement());
             });
+            img.src = club.thumb;
             imageWrap.appendChild(img);
         } else {
             imageWrap.appendChild(createNoImageElement());
