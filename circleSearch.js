@@ -161,7 +161,7 @@ const genderBarColor = { m: "#99ccff", f: "#ff99cc" };
         if (normalized === "無料") return 0;
         if (normalized.match(/(1年生|新入生)は無料/)) return 1; // 部費1円は存在しないと思うので、初年無料は1円としてソート
 
-        const m = normalized.match(/(\d+)\s*円(?:\s*\/\s*(回|週|月|クオーター|半年|年))?/);
+        const m = normalized.match(/(\d+)\s*円～?(?:\s*\/\s*(回|週|月|クオーター|半年|年))?/);
         if (!m) return NaN;
         const amount = Number(m[1]);
         if (!Number.isFinite(amount)) return NaN;
